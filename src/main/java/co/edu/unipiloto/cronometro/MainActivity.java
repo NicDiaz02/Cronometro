@@ -3,7 +3,6 @@ package co.edu.unipiloto.cronometro;
 import androidx.appcompat.app.AppCompatActivity;
 import android.os.Bundle;
 import android.os.Handler;
-import android.view.View;
 import android.widget.Button;
 import android.widget.TextView;
 import java.util.ArrayList;
@@ -31,11 +30,12 @@ public class MainActivity extends AppCompatActivity {
         Button startButton = findViewById(R.id.start_button);
         Button stopButton = findViewById(R.id.stop_button);
         Button lapButton = findViewById(R.id.lap_button);
+        Button resetButton = findViewById(R.id.reset_button);
 
         startButton.setOnClickListener(v -> running = true);
         stopButton.setOnClickListener(v -> running = false);
-
         lapButton.setOnClickListener(v -> marcarVuelta());
+        resetButton.setOnClickListener(v -> resetCronometro());
 
         runTimer();
     }
@@ -80,5 +80,15 @@ public class MainActivity extends AppCompatActivity {
                 running = false; // detener cronómetro al completar 5 vueltas
             }
         }
+    }
+
+    private void resetCronometro() {
+        running = false;
+        seconds = 0;
+        lastLapTime = 0;
+        lapTimes.clear();
+
+        timeView.setText("00:00");
+        lapResults.setText("Vueltas:");
     }
 }
